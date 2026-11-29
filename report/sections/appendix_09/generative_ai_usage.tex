@@ -37,6 +37,18 @@ dùng ở mức gợi ý hoàn thành mã; mọi đoạn mã được thành vi�
 chỉnh sửa và kiểm thử trước khi commit. Thay đổi mã nguồn do Claude Code đề
 xuất được gửi dưới dạng pull request và được nhóm xem xét trước khi gộp.
 
+\begin{samepage}
+\paragraph{Cách kiểm tra kết quả.}
+\begin{enumerate}
+  \item Đối chiếu từng công thức, bảng số liệu và ví dụ với mã nguồn; các ví
+    dụ JSON trong Phụ lục~\ref{sec:api_pseudocode} và đặc tả bản đồ trong
+    Phụ lục~\ref{sec:map_specifications} được sinh từ chính hệ thống.
+  \item Chạy lại toàn bộ bộ kiểm thử sau mỗi thay đổi mã nguồn.
+  \item Đọc chéo báo cáo theo cặp trước khi nộp để phát hiện phát biểu sai
+    hoặc không khớp với cài đặt.
+\end{enumerate}
+\end{samepage}
+
 \paragraph{Ví dụ câu lệnh đã dùng.}
 Bảng~\ref{tab:ai_prompts} trích một số câu lệnh tiêu biểu mà nhóm đã gửi cho
 Claude Code trong quá trình làm đồ án, kèm kết quả và cách nhóm xử lý kết quả
@@ -45,16 +57,31 @@ quan (đánh dấu ``\ldots''). Các câu lệnh cho thấy AI được giao vi�
 thể (một lỗi, một mục báo cáo, một bước kiểm tra), còn quyết định thiết kế và
 việc chấp nhận thay đổi do thành viên phụ trách thực hiện.
 
-\begin{table}[htbp]
-  \centering\small
-  \caption{Một số câu lệnh tiêu biểu đã dùng với Claude Code}
-  \label{tab:ai_prompts}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}%
-      >{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4cm}}
-    \toprule
+\begingroup
+\small
+\setstretch{1.15}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.3cm-6\tabcolsep\relax}>{\raggedright\arraybackslash}p{4cm}}
+\caption{Một số câu lệnh tiêu biểu đã dùng với Claude Code}
+\label{tab:ai_prompts} \\
+\toprule
     \textbf{Mục đích} & \textbf{Câu lệnh} & \textbf{Kết quả và cách xử lý} \\
     \midrule
-    Sửa lỗi bản đồ
+\endfirsthead
+\multicolumn{3}{l}{\small\tablename~\thetable\ (tiếp)} \\[4pt]
+\toprule
+    \textbf{Mục đích} & \textbf{Câu lệnh} & \textbf{Kết quả và cách xử lý} \\
+    \midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\itshape Tiếp ở trang sau} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Sửa lỗi bản đồ
       & ``Nhóm trưởng bảo cả nhóm kiểm tra phần việc của mình về lỗi này:
         \texttt{market\_3x3.py:73-76}, nhiều nhân vật không có clue riêng. Đề
         yêu cầu mỗi nhân vật có một clue và mở clue sau khi phán quyết được
@@ -100,16 +127,5 @@ việc chấp nhận thay đổi do thành viên phụ trách thực hiện.
         gì cho tôi không?'' và sau đó ``Bắt đầu làm.''
       & Tóm tắt issue \#27 và bản nháp Mục~4.1, 4.4, 4.6; số liệu và trace
         được sinh lại từ mã nguồn rồi đối chiếu trước khi mở PR \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
-\paragraph{Cách kiểm tra kết quả.}
-\begin{enumerate}
-  \item Đối chiếu từng công thức, bảng số liệu và ví dụ với mã nguồn; các ví
-    dụ JSON trong Phụ lục~\ref{sec:api_pseudocode} và đặc tả bản đồ trong
-    Phụ lục~\ref{sec:map_specifications} được sinh từ chính hệ thống.
-  \item Chạy lại toàn bộ bộ kiểm thử sau mỗi thay đổi mã nguồn.
-  \item Đọc chéo báo cáo theo cặp trước khi nộp để phát hiện phát biểu sai
-    hoặc không khớp với cài đặt.
-\end{enumerate}
+\end{longtable}
+\endgroup

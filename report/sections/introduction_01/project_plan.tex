@@ -1,3 +1,56 @@
 \subsection{Kế hoạch và các mốc thực hiện}
-% Note: Trình bày các giai đoạn, thời hạn, phụ thuộc công việc và tiến độ thực tế của nhóm.
+\label{subsec:project_plan}
+\begin{sloppypar}
 
+Đồ án được triển khai qua bốn giai đoạn trong tháng 11/2026:
+\begin{enumerate}
+    \item \textbf{05/11:} Phân tích đặc tả, thống nhất kiến trúc Game Engine--Logic Agent, khởi tạo kho mã và phân công.
+    \item \textbf{06--09/11:} Xây dựng mô hình dữ liệu, ràng buộc, Game Engine, API và giao diện ban đầu.
+    \item \textbf{10--15/11:} Hoàn thiện sáu màn chơi, bộ mã hóa CNF, DPLL, tác tử suy luận và giao diện chính thức.
+    \item \textbf{16--27/11:} Đo hiệu năng, rà soát đặc tả, bổ sung kiểm thử và tổng hợp báo cáo.
+\end{enumerate}
+
+Bảng~\ref{tab:project_plan} đối chiếu thời hạn với lịch sử Git. Phần lớn thành phần cốt lõi hoàn thành đúng hoặc sớm hơn hạn; ba mốc cần thêm thời gian gồm tích hợp DPLL vào API (14/11), hoàn thiện UI (15/11) và benchmark (19--21/11). Đợt rà soát cuối bổ sung xử lý mâu thuẫn và phân loại ô (PR~\#22), cùng quy tắc một lời khai cho mỗi nhân vật trên sáu màn chơi (PR~\#23).
+
+\begingroup
+\small
+\setstretch{1.05}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.6cm-10\tabcolsep\relax}}
+\caption{Kế hoạch các mốc thực hiện, phân công và đối chiếu tiến độ thực tế theo lịch sử Git (tháng 11/2026).}
+\label{tab:project_plan} \\
+\toprule
+        \textbf{Hạng mục / Mốc} & \textbf{Phụ trách} & \textbf{Hạn dự kiến} & \textbf{Thực tế (Git)} & \textbf{Đánh giá tiến độ} \\
+        \midrule
+\endfirsthead
+\multicolumn{5}{l}{\small\tablename~\thetable\ (tiếp)} \\[4pt]
+\toprule
+        \textbf{Hạng mục / Mốc} & \textbf{Phụ trách} & \textbf{Hạn dự kiến} & \textbf{Thực tế (Git)} & \textbf{Đánh giá tiến độ} \\
+        \midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\footnotesize\itshape Tiếp ở trang sau} \\
+\endfoot
+\bottomrule
+\endlastfoot
+Khởi tạo repo, bộ khung và bảng phân công đầu & Hoàng Minh & 05/11 & 05/11 & Đúng hạn; chốt cấu trúc toàn dự án. \\
+        Game Object \& truy vấn bàn (\texttt{objects}, \texttt{board\_utils}) & Hoàng Minh & 07/11 & 07/11 (PR~\#1) & Đúng hạn; mở khóa các module phụ thuộc. \\
+        Biểu diễn ràng buộc (\texttt{constraints.\allowbreak py}) & Nhật Minh & Trưa 08/11 & 08--09/11 (PR~\#4) & Xong bản đầu 08/11; chỉnh sửa tiếp 09/11. \\
+        Game Engine, \texttt{BruteForceChecker}, \texttt{validation} & Xuân Lộc & Trưa 08/11 & 08--09/11 (PR~\#2, \#8) & Hoàn tất lõi 08/11; gộp sửa xung đột 09/11. \\
+        API FastAPI \& nối FrontEnd (\nolinkurl{BackEnd/APIs/}) & Ngọc Hải & Trưa 08/11 & 08--09/11 (PR~\#3, \#7) & Xong API 08/11; hoàn tất nối FE 09/11. \\
+        Giao diện v1, bộ ảnh đại diện, tương tác \& README & Thành Bảo & 08/11 & 07--09/11 (PR~\#5, \#9--\#13) & Bản v1 sớm 07/11; mở rộng tính năng 09/11. \\
+        Xây dựng 6 bản đồ và kiểm tra tính giải được (gồm \textit{Observatory} $5\times5$) & Cả nhóm & 21h00 12/11 & 10--12/11 (PR~\#14) & Đúng hạn (tạo 6 map: Hoàng Minh; kiểm \textit{Observatory}: Thành Bảo); bổ sung đủ 1 lời khai/ô ở PR~\#23 (22/11). \\
+        Bộ mã hóa CNF (\texttt{CNFEncoder}) & Hoàng Minh & 21h00 12/11 & 12/11 (PR~\#16, 21h17) & Cơ bản đúng hạn; hoàn tất đủ 7 dạng ràng buộc. \\
+        Bộ giải DPLL SAT (\texttt{DPLL\_Solver}, \texttt{DPLLChecker}) & Ngọc Hải & 21h00 13/11 & 12--14/11 (PR~\#17, \#18) & Xong lõi DPLL 12/11; hợp nhất \& nối API 14/11. \\
+        Tác tử suy luận (\texttt{Deductive\allowbreak Agent}) \& hợp đồng API & Thành Bảo & 21h00 14/11 & 12/11 (PR~\#15) & Sớm 2 ngày; bổ sung \texttt{INCONSISTENT} ở PR~\#22 (21/11). \\
+        Hoàn thiện UI (tách module CSS/JS, tạm dừng ván) & Xuân Lộc & 21h00 14/11 & 15/11 (PR~\#19) & Chậm gần 1 ngày do mở rộng kế hoạch nâng cấp UI. \\
+        Kiểm thử hệ thống \& Benchmark (\texttt{benchmark.py}) & Nhật Minh & 23h00 15/11 & 19--21/11 (PR~\#21) & Chậm hơn mốc đầu do phụ thuộc chốt chuỗi DPLL--Agent. \\
+        Khung báo cáo, viết nội dung và rà soát tổng thể & Cả nhóm & 20--27/11 & 20--27/11 (PR~\#20, \#22--\#25) & Đối chiếu chéo mã nguồn và đề bài trên nhánh \texttt{check-report}. \\
+\end{longtable}
+\endgroup
+\FloatBarrier
+
+\end{sloppypar}

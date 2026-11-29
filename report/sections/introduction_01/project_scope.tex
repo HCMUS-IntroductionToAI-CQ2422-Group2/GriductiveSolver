@@ -1,3 +1,13 @@
 \subsection{Phạm vi và các chức năng đã thực hiện}
-% Note: Nêu phạm vi Game Engine, Game Agent, UI/API, 6 map và benchmark; phân biệt chức năng đã có với dự kiến.
+\label{subsec:project_scope}
 
+Hệ thống tích hợp luật chơi, suy luận tự động và giao diện web trên các màn chơi định nghĩa sẵn. Các thành phần đã triển khai gồm:
+\begin{enumerate}
+    \item \textbf{Game Engine:} Quản lý bàn chơi, tiếp nhận phán quyết, mở manh mối và chơi lại; phân biệt các trường hợp từ chối, đồng thời giữ kín đáp án và lời khai chưa mở.
+    \item \textbf{CNF, SAT và Logic Agent:} Mã hóa các ràng buộc trạng thái, cùng/khác trạng thái, đếm, so sánh, chẵn/lẻ, liên thông và phép hội; dùng DPLL tự cài đặt để gợi ý, phân loại ô và tự giải từng bước kèm vết suy luận. Bộ kiểm tra vét cạn phục vụ đối chiếu tính đúng.
+    \item \textbf{Giao diện và API:} Giao diện HTML/CSS/JavaScript kết nối FastAPI, hỗ trợ chọn màn, gửi phán quyết, xin gợi ý, chơi lại và xem quá trình tự giải. Chế độ dữ liệu mẫu khi mất kết nối chỉ cho phép xem.
+    \item \textbf{Sáu màn chơi:} Market, Gallery ($3 \times 3$), Harbor, Theatre ($4 \times 4$), Museum, Observatory ($5 \times 5$); mỗi màn mở đầu với một nhân vật vô tội và một lời khai. Công cụ kiểm chứng kiểm tra cấu trúc, đáp án, tính duy nhất và khả năng giải không đoán.
+    \item \textbf{Benchmark và kiểm thử:} Đo kích thước CNF, truy vấn SAT, hoạt động DPLL, số bước và thời gian giải; kiểm thử các thành phần logic, luật chơi, bảo mật thông tin ẩn và hợp đồng API. Số liệu và nhận xét hiệu năng được trình bày ở phần thực nghiệm.
+\end{enumerate}
+
+Lời khai tiếng Việt chỉ dùng để hiển thị; ràng buộc logic được khai báo trực tiếp trong dữ liệu, chưa được trích xuất từ ngôn ngữ tự nhiên. Phạm vi chưa bao gồm tự sinh màn chơi, khảo sát độ khó hoặc chứng minh khả năng mở rộng trên bàn lớn hơn. Nhãn Medium của năm màn và Expert của Observatory là phân loại thiết kế của nhóm.

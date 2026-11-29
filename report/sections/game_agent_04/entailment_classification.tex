@@ -41,12 +41,11 @@ Bảng~\ref{tab:entailment_classification}. Các nhãn này là kiểu
 
 \begin{table}[htbp]
   \centering\small
-  \caption{Phân loại ô $i$ từ hai truy vấn SAT}
+  \caption{Phân loại ô $i$ từ hai truy vấn SAT $c_i$, $n_i$ trong \eqref{eq:two_queries}}
   \label{tab:entailment_classification}
   \begin{tabularx}{\textwidth}{ccl>{\raggedright\arraybackslash}X}
     \toprule
-    $c_i = \mathrm{SAT}(\mathit{KB}_t \land x_i)$
-      & $n_i = \mathrm{SAT}(\mathit{KB}_t \land \neg x_i)$
+    $c_i$ & $n_i$
       & \textbf{Nhãn} & \textbf{Ý nghĩa logic} \\
     \midrule
     \texttt{True}  & \texttt{False} & \texttt{CRIMINAL}

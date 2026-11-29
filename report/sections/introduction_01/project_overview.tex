@@ -1,3 +1,12 @@
 \subsection{Giới thiệu trò chơi và mục tiêu đồ án}
-% Note: Giới thiệu Griductive, luật chơi không đoán và mục tiêu xây dựng hệ thống suy luận tự động.
+\label{subsec:project_overview}
 
+\textbf{Griductive} là trò chơi suy luận trên lưới $N \times N$, mỗi ô là một nhân vật có trạng thái ẩn \textit{Criminal} hoặc \textit{Innocent} và một manh mối. Mọi manh mối đều đúng, bất kể trạng thái người phát biểu. Theo \textbf{luật không đoán (\textit{no-guess})}, phán quyết chỉ được chấp nhận khi là hệ quả logic tất yếu từ thông tin công khai; khi đó, ô được lật để bổ sung trạng thái và manh mối mới. Phán quyết thiếu căn cứ hoặc trái với kết luận bắt buộc bị từ chối, kể cả khi tình cờ trùng đáp án ẩn.
+
+Nhóm xây dựng \textbf{Griductive Solver} với bốn mục tiêu:
+\begin{enumerate}
+    \item \textbf{Tái hiện luật chơi:} Xây dựng giao diện tương tác; tách Game Engine quản lý thông tin ẩn khỏi Logic Agent chỉ đọc trạng thái công khai.
+    \item \textbf{Biểu diễn tri thức:} Tự động mã hóa các ràng buộc có cấu trúc sang dạng chuẩn hội (CNF).
+    \item \textbf{Suy luận tự động:} Tự cài đặt DPLL SAT Solver và tác tử chọn nước đi bắt buộc, lưu vết, phát hiện mơ hồ hoặc mâu thuẫn và kiểm tra tính duy nhất của nghiệm.
+    \item \textbf{Kiểm chứng và đánh giá:} Kiểm tra tính đúng, thống kê kích thước CNF, truy vấn SAT, hoạt động DPLL và thời gian giải trên các bàn $3 \times 3$, $4 \times 4$, $5 \times 5$.
+\end{enumerate}
