@@ -21,13 +21,7 @@ gian chỉ thay đổi nhỏ (Đài thiên văn: $750{,}6$\,ms so với $766{,}9
 \begin{table}[htbp]
   \centering\small
   \setlength{\tabcolsep}{4pt}
-  \caption{Kết quả benchmark tác nhân suy luận trên sáu bản đồ. \emph{Biến}:
-    số biến ô (biến chính) / số biến phụ trợ lớn nhất trong một lần mã hóa
-    $\mathit{KB}$. \emph{Mệnh đề}: số mệnh đề CNF của $\mathit{KB}$ ở trạng
-    thái cuối. \emph{Bước/Sóng}: số phán quyết tác nhân đưa ra và số sóng suy
-    luận. \emph{SAT}: tổng số lần gọi bộ giải của tác nhân và Game Engine.
-    \emph{PN/LT/QL}: tổng số lần phân nhánh, lan truyền đơn vị và quay lui.
-    \emph{Thời gian}: tổng thời gian giải trọn ván, trung vị ba lần chạy.}
+  \caption{Kết quả benchmark tác nhân suy luận trên sáu bản đồ}
   \label{tab:benchmark_raw}
   \begin{tabular}{lcrrcrrrrr}
     \toprule
@@ -43,7 +37,18 @@ gian chỉ thay đổi nhỏ (Đài thiên văn: $750{,}6$\,ms so với $766{,}9
     Đài thiên văn & $5\times5$ & 25/56 & 2041 & 24/8 & 155 & 190 & 9285 & 41 & 766.9 \\
     \bottomrule
   \end{tabular}
+  \par\smallskip
+  {\footnotesize\raggedright
+    \emph{Biến}:
+    số biến ô (biến chính) / số biến phụ trợ lớn nhất trong một lần mã hóa
+    $\mathit{KB}$. \emph{Mệnh đề}: số mệnh đề CNF của $\mathit{KB}$ ở trạng
+    thái cuối. \emph{Bước/Sóng}: số phán quyết tác nhân đưa ra và số sóng suy
+    luận. \emph{SAT}: tổng số lần gọi bộ giải của tác nhân và Game Engine.
+    \emph{PN/LT/QL}: tổng số lần phân nhánh, lan truyền đơn vị và quay lui.
+    \emph{Thời gian}: tổng thời gian giải trọn ván, trung vị ba lần chạy.\par}
+
 \end{table}
+\FloatBarrier
 
 \paragraph{Nhận xét.}
 Cả sáu bản đồ được giải trọn mà không có phán quyết nào bị Game Engine từ chối.
@@ -87,29 +92,44 @@ Lệnh \texttt{python -m pytest -q tests} chạy $172$ ca kiểm thử trong $12
 module và tất cả đều đạt. Bảng~\ref{tab:test_results} liệt kê phạm vi của từng
 module.
 
-\begin{table}[htbp]
-  \centering\small
-  \caption{Phạm vi bộ kiểm thử. Cột \emph{Số ca} đếm cả các ca sinh ra do tham
+\begingroup
+\small
+\setstretch{1.15}
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\setlength{\LTcapwidth}{\linewidth}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.8cm}>{\raggedleft\arraybackslash}p{1cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-5.8cm-6\tabcolsep\relax}}
+\caption{Phạm vi bộ kiểm thử. Cột \emph{Số ca} đếm cả các ca sinh ra do tham
     số hóa.}
-  \label{tab:test_results}
-  \begin{tabularx}{\textwidth}{lr>{\raggedright\arraybackslash}X}
-    \toprule
+\label{tab:test_results} \\
+\toprule
     \textbf{Module} & \textbf{Số ca} & \textbf{Nội dung kiểm tra} \\
     \midrule
-    \texttt{test\_game\_state}         &  4 & Điều kiện hoàn thành ván; trạng thái mặc định độc lập giữa các ván \\
-    \texttt{test\_game\_engine}        & 13 & Sáu kết quả của \texttt{submit\_verdict}; lật lời khai; ảnh chụp công khai chỉ đọc; \texttt{restart} \\
-    \texttt{test\_validation}          & 29 & Lỗi cấu trúc bản đồ, nghiệm không duy nhất, bản đồ buộc phải đoán, điều kiện một lời khai mỗi ô \\
-    \texttt{test\_brute\_force\_checker} & 24 & Ngữ nghĩa từng dạng ràng buộc trên bộ kiểm tra quay lui dùng làm đối chứng \\
-    \texttt{test\_cnf\_encoder}        &  6 & Mã hóa CNF khớp bảng chân trị; đếm so với đếm; chẵn lẻ; liên thông; biến phụ trợ \\
-    \texttt{test\_dpll\_solver}        & 20 & Rút gọn, lan truyền đơn vị, phân nhánh theo biến nhỏ nhất, quay lui, bộ đếm thống kê \\
-    \texttt{test\_dpll\_checker}       &  3 & Ánh xạ biến, giả thiết tạm thời, chỉ dùng lời khai đã lật \\
-    \texttt{test\_deductive\_agent}    & 22 & Tác nhân giải mọi bản đồ chỉ bằng nước đi đã chứng minh; phân loại ô; phát hiện KB mâu thuẫn \\
-    \texttt{test\_integration}         &  5 & Ván chơi đầy đủ; lời khai mở đúng lúc; nước đi sai không đổi trạng thái \\
-    \texttt{test\_maps}                & 21 & Danh mục sáu bản đồ; tính hợp lệ; không lộ lời khai ẩn hay đáp án; giải và khởi động lại qua API \\
-    \texttt{test\_api\_contract}       & 21 & Hợp đồng OpenAPI; hình dạng phản hồi; mã lỗi 404, 409, 422; CORS \\
-    \texttt{test\_api\_dpll}           &  4 & API dùng DPLL cho gợi ý, phán quyết và tự giải; trace và khởi động lại \\
+\endfirsthead
+\multicolumn{3}{l}{\small\tablename~\thetable\ (tiếp)} \\[4pt]
+\toprule
+    \textbf{Module} & \textbf{Số ca} & \textbf{Nội dung kiểm tra} \\
+    \midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\footnotesize\itshape Tiếp ở trang sau} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\texttt{test\_\allowbreak game\_\allowbreak state}         &  4 & Điều kiện hoàn thành ván; trạng thái mặc định độc lập giữa các ván \\
+    \texttt{test\_\allowbreak game\_\allowbreak engine}        & 13 & Sáu kết quả của \texttt{submit\_verdict}; lật lời khai; ảnh chụp công khai chỉ đọc; \texttt{restart} \\
+    \texttt{test\_\allowbreak validation}          & 29 & Lỗi cấu trúc bản đồ, nghiệm không duy nhất, bản đồ buộc phải đoán, điều kiện một lời khai mỗi ô \\
+    \texttt{test\_\allowbreak brute\_\allowbreak force\_\allowbreak checker} & 24 & Ngữ nghĩa từng dạng ràng buộc trên bộ kiểm tra quay lui dùng làm đối chứng \\
+    \texttt{test\_\allowbreak cnf\_\allowbreak encoder}        &  6 & Mã hóa CNF khớp bảng chân trị; đếm so với đếm; chẵn lẻ; liên thông; biến phụ trợ \\
+    \texttt{test\_\allowbreak dpll\_\allowbreak solver}        & 20 & Rút gọn, lan truyền đơn vị, phân nhánh theo biến nhỏ nhất, quay lui, bộ đếm thống kê \\
+    \texttt{test\_\allowbreak dpll\_\allowbreak checker}       &  3 & Ánh xạ biến, giả thiết tạm thời, chỉ dùng lời khai đã lật \\
+    \texttt{test\_\allowbreak deductive\_\allowbreak agent}    & 22 & Tác nhân giải mọi bản đồ chỉ bằng nước đi đã chứng minh; phân loại ô; phát hiện KB mâu thuẫn \\
+    \texttt{test\_\allowbreak integration}         &  5 & Ván chơi đầy đủ; lời khai mở đúng lúc; nước đi sai không đổi trạng thái \\
+    \texttt{test\_\allowbreak maps}                & 21 & Danh mục sáu bản đồ; tính hợp lệ; không lộ lời khai ẩn hay đáp án; giải và khởi động lại qua API \\
+    \texttt{test\_\allowbreak api\_\allowbreak contract}       & 21 & Hợp đồng OpenAPI; hình dạng phản hồi; mã lỗi 404, 409, 422; CORS \\
+    \texttt{test\_\allowbreak api\_\allowbreak dpll}           &  4 & API dùng DPLL cho gợi ý, phán quyết và tự giải; trace và khởi động lại \\
     \midrule
     \textbf{Tổng}                      & \textbf{172} & \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\end{longtable}
+\endgroup
