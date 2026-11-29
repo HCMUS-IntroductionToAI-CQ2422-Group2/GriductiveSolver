@@ -1,2 +1,8 @@
-\subsection{Ví dụ suy luận tiêu biểu}
-% Note: Chọn một map, minh họa 2--3 bước từ clue công khai đến verdict và clue mới; có thể dẫn lại ví dụ ở phần Game Agent, không lặp trace đầy đủ. Trace chi tiết đặt ở phụ lục.
+\subsection{Kiểm chứng logic bản đồ Theatre 4x4}
+Bản đồ \textbf{Theatre 4x4} được thiết kế nhằm tuân thủ nghiêm ngặt luật "không đoán mò" (no-guessing). Agent suy luận logic có thể giải quyết trọn vẹn bản đồ thông qua một chuỗi các suy luận tất định mà không rơi vào trạng thái mơ hồ. Vòng lặp suy luận diễn ra như sau:
+\begin{itemize}
+    \item \textbf{Bước 1:} Manh mối ban đầu tại ô D1 (Innocent) quy định có đúng 0 tội phạm ở Cột D. Điều này ép các ô D2, D3 và D4 mang trạng thái Innocent.
+    \item \textbf{Bước 2:} Manh mối mới được lật tại D2 cho biết cả A1 và B1 đều là Innocent.
+    \item \textbf{Bước 3:} Manh mối tại B1 yêu cầu có đúng 1 tội phạm ở Cột A. Vì A1, A2 và A3 đã được chứng minh là Innocent, ô A4 buộc phải là Criminal, kéo theo ô C1 cũng là Criminal dựa trên các ràng buộc logic tiếp theo.
+    \item \textbf{Bước 4 (Nút thắt logic):} Nút thắt phức tạp nhất nằm ở ô C3. Manh mối yêu cầu có đúng 2 tội phạm trong tập \{B2, C2, B3\} và chúng phải nằm kề nhau theo cạnh (không tính đường chéo). Ràng buộc hình chữ L này loại bỏ khả năng B3 và C2 đồng thời là tội phạm. Thông qua việc giao các mô hình thỏa mãn (models) tại Knowledge Base, bộ giải DPLL ép ô B2 bắt buộc phải là Criminal mà không cần bất kỳ phỏng đoán heuristic nào.
+\end{itemize}
